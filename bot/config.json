@@ -1,0 +1,69 @@
+{
+  "_comment": "Единственный файл для правки данных салона. Цены, мастера и график ниже - ДЕМО/ПРИМЕРНЫЕ, заменить на реальные.",
+  "salon": {
+    "name": "Bradford",
+    "tagline": "Маникюр под любимый фильм 🎬",
+    "address": "Минск, ул. Гурского 45",
+    "hours": "ежедневно 10:00-22:00",
+    "phone": "+375 29 153-01-03",
+    "instagram": "https://instagram.com/nails.minsk.bradford",
+    "viber": "viber://chat?number=%2B375291530103",
+    "whatsapp": "https://wa.me/375291530103",
+    "location": {"lat": 53.87851, "lon": 27.49666},
+    "maps": {
+      "google": "https://www.google.com/maps/search/?api=1&query=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA",
+      "yandex": "https://yandex.by/maps/?text=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA"
+    }
+  },
+  "timezone": "Europe/Minsk",
+  "currency": "BYN",
+  "price_note": "Цены и список услуг примерные (демо), точные уточняйте у мастера.",
+  "booking_days": 14,
+  "slot_step_min": 30,
+  "min_lead_min": 30,
+  "services": [
+    {"id": "mani", "name": "Маникюр без покрытия", "duration": 60, "price": 35},
+    {"id": "mani_gel", "name": "Маникюр + покрытие гель-лак", "duration": 120, "price": 60},
+    {"id": "recoat", "name": "Снятие + новое покрытие", "duration": 90, "price": 45},
+    {"id": "pedi", "name": "Педикюр без покрытия", "duration": 90, "price": 55},
+    {"id": "pedi_gel", "name": "Педикюр + покрытие", "duration": 120, "price": 75},
+    {"id": "combo", "name": "Маникюр + педикюр с покрытием", "duration": 210, "price": 125}
+  ],
+  "masters": [
+    {
+      "id": "anna", "name": "Анна (демо)",
+      "services": ["mani", "mani_gel", "recoat", "pedi", "pedi_gel", "combo"],
+      "schedule": {"mon": ["10:00", "18:00"], "tue": ["10:00", "18:00"], "wed": ["10:00", "18:00"], "thu": null, "fri": ["10:00", "18:00"], "sat": ["10:00", "18:00"], "sun": null}
+    },
+    {
+      "id": "vika", "name": "Виктория (демо)",
+      "services": ["mani", "mani_gel", "recoat"],
+      "schedule": {"mon": null, "tue": ["14:00", "22:00"], "wed": ["14:00", "22:00"], "thu": ["10:00", "22:00"], "fri": ["14:00", "22:00"], "sat": null, "sun": ["10:00", "22:00"]}
+    },
+    {
+      "id": "olga", "name": "Ольга (демо)",
+      "services": ["mani", "mani_gel", "recoat", "pedi", "pedi_gel", "combo"],
+      "schedule": {"mon": ["14:00", "22:00"], "tue": null, "wed": null, "thu": ["12:00", "22:00"], "fri": null, "sat": ["12:00", "22:00"], "sun": ["12:00", "22:00"]}
+    }
+  ],
+  "films": [
+    {"id": "comedy", "title": "Комедия 😂"},
+    {"id": "melo", "title": "Мелодрама 💕"},
+    {"id": "series", "title": "Сериал 📺"},
+    {"id": "custom", "title": "Свой вариант ✍️"},
+    {"id": "none", "title": "Без фильма"}
+  ],
+  "wishes": [
+    {"id": "coffee", "title": "☕ Кофе"},
+    {"id": "tea", "title": "🍵 Чай"},
+    {"id": "quiet", "title": "🔈 Тихий звук"},
+    {"id": "silent", "title": "🤫 Без разговоров"}
+  ],
+  "reminders_hours": [24, 2],
+  "loyalty": {"every": 6, "discount_percent": 20},
+  "reviews": {
+    "google": "https://www.google.com/maps/search/?api=1&query=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA",
+    "yandex": "https://yandex.by/maps/?text=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA"
+  },
+  "demo": {"seed_user_visits": 4, "seed_busy_ratio": 0.45}
+}

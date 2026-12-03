@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bradford - маникюр и педикюр под любимый фильм (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Студия красоты Bradford, Минск, ул. Гурского 45. Маникюр и педикюр под любимый фильм, кофе от мастера, стерильные инструменты. Демо-концепт сайта и Telegram-бота записи.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bradford - маникюр и педикюр под любимый фильм">
+<meta property="og:description" content="Демо: сайт и Telegram-бот онлайн-записи для студии Bradford, Минск, ул. Гурского 45.">
+<meta property="og:image" content="https://guzerchuk.site/demo/bradford/img/og.jpg">
+<meta property="og:url" content="https://guzerchuk.site/demo/bradford/site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F0EA">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239A6B42'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23FFF' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<script>
+  // Имя Telegram-бота (без @). Поменять здесь - все кнопки «Записаться в Telegram» обновятся.
+  const BOT_USERNAME = "BOT_USERNAME";
+</script>
+<style>
+:root{
+  /* colours, fonts and --btn-h come from ../tokens.css (shared with the proposal and the emulators) */
+  --ink:var(--text);
+  --r:16px; --gut:16px; --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(32px,6vw,48px);margin-bottom:12px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--text2);font-size:17px}
+section{padding:48px 0}
+
+/* кнопки: фиксированная высота, без теней */
+.btn{display:inline-flex;width:auto;align-items:center;justify-content:center;gap:10px;height:var(--btn-h);padding:0 22px;border-radius:14px;
+  font:600 15px/1 Manrope,sans-serif;text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:rgba(246,240,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font:600 28px/1 "Cormorant Garamond",serif}
+.logo span{font-size:12px;color:var(--muted)}
+nav{display:none;gap:24px;font-size:14px;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:28px 0 40px}
+.hero-grid{display:grid;gap:24px}
+.hero h1{font-size:clamp(42px,10.5vw,76px)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lead{margin:16px 0 20px;max-width:520px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text2)}
+.chip .star{color:#D29A3A}
+.cta{display:grid;gap:10px}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-photo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--powder)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.ticket{position:absolute;left:12px;bottom:12px;right:12px;background:var(--surface);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:1px solid var(--line)}
+.ticket .ic{width:40px;height:40px;border-radius:12px;background:var(--powder);display:grid;place-items:center;font-size:20px;flex:none}
+.ticket b{display:block;font-size:14px}
+.ticket small{color:var(--muted);font-size:12px}
+
+/* как у нас */
+.how-grid{display:grid;gap:12px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card .ic{font-size:26px;line-height:1;margin-bottom:10px}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{color:var(--text2);font-size:15px}
+.how-photo{border-radius:var(--r);overflow:hidden;min-height:220px;background:var(--powder)}
+.how-photo img{width:100%;height:100%;object-fit:cover}
+
+/* бот */
+.bot{background:var(--powder-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bot-grid{display:grid;gap:28px;align-items:center}
+.ticks{list-style:none;display:grid;gap:10px;margin:16px 0 20px}
+.ticks li{display:flex;gap:10px;color:var(--text2)}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:40px;background:#1E1A19;padding:10px}
+.screen{border-radius:31px;overflow:hidden;background:#DCE6EE;display:flex;flex-direction:column;height:560px}
+.tg-head{background:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #E3E3E3}
+.tg-ava{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 18px Georgia,serif}
+.tg-head b{font-size:14px;display:block}
+.tg-head small{font-size:11px;color:#8A8A8A}
+.chat{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;font-size:13px;line-height:1.35}
+.msg{max-width:86%;padding:8px 10px;border-radius:14px;background:#fff;color:#222}
+.msg.me{align-self:flex-end;background:#E1FEC6}
+.msg b{font-weight:700}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:86%}
+.kb span{display:flex;align-items:center;justify-content:center;height:32px;border-radius:9px;background:rgba(80,100,120,.32);color:#fff;font-size:12px;font-weight:600}
+.kb span.full{grid-column:1/-1}
+.kb span.on{background:rgba(80,100,120,.55)}
+.typing{display:flex;gap:4px;padding:10px 12px;background:#fff;border-radius:14px;align-self:flex-start}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA8B4;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.step{transition:opacity .35s,transform .35s}
+.anim .step{opacity:0;transform:translateY(6px)}
+.anim .step.show{opacity:1;transform:none}
+.phone-note{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* прайс */
+.price-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px}
+.badge{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--powder);color:var(--accent-2);font-size:12px;font-weight:700}
+.prices{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:600}
+.row small{grid-column:1;color:var(--muted);font-size:13px}
+.row .p{grid-row:1/3;grid-column:2;align-self:center;font:600 22px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.loyal{margin-top:12px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);background:var(--powder-2);border:1px dashed var(--accent)}
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.dots i.off{background:transparent;border:2px solid var(--accent)}
+
+/* рейтинг */
+.rate-grid{display:grid;gap:12px;margin-top:20px}
+.rate{display:flex;align-items:center;gap:14px}
+.rate .num{font:600 52px/1 "Cormorant Garamond",serif;color:var(--accent);min-width:66px;text-align:center}
+.rate b{display:block}
+.rate small{color:var(--muted)}
+.rate a{font-size:14px;color:var(--accent-2);font-weight:600}
+
+/* контакты */
+.map-grid{display:grid;gap:16px;margin-top:20px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:300px;background:var(--powder)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.info{display:grid;gap:12px;align-content:start}
+.info .line{display:flex;gap:12px;align-items:flex-start}
+.info .line .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:18px}
+.info .line small{display:block;color:var(--muted);font-size:13px}
+.info .line a{text-decoration:none;font-weight:600}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:6px}
+footer a{color:var(--text2)}
+
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#F3E9E4;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
+.demo-bar .in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-bar p{font-size:12px;line-height:1.35}
+.demo-bar b{color:#fff}
+.demo-bar .btn{background:var(--accent);color:#fff;height:40px;font-size:14px;padding:0 14px}
+
+@media (min-width:760px){
+  :root{--gut:24px}
+  section{padding:72px 0}
+  nav{display:flex}
+  .hero{padding:48px 0 64px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero-photo{aspect-ratio:4/5}
+  .cta{grid-template-columns:auto auto auto;justify-content:start}
+  .cta-row{display:contents}
+  .how-grid{grid-template-columns:repeat(3,1fr)}
+  .how-photo{grid-row:span 2}
+  .bot-grid{grid-template-columns:1fr 340px;gap:56px}
+  .phone{width:320px}
+  .rate-grid{grid-template-columns:repeat(3,1fr)}
+  .map-grid{grid-template-columns:1.4fr 1fr}
+  .map{height:380px}
+  footer{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){.step{transition:none}.typing i{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>Bradford</b><span>студия красоты</span></a>
+    <nav>
+      <a href="#how">Как у нас</a>
+      <a href="#bot">Запись</a>
+      <a href="#prices">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" data-tg href="https://t.me/BOT_USERNAME">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Минск · ул. Гурского 45</p>
+        <h1>Маникюр и педикюр <em>под любимый фильм</em></h1>
+        <p class="lead">Вы смотрите кино и пьёте кофе, мастер работает.</p>
+        <div class="facts">
+          <span class="chip"><span class="star">★</span> 4.8 в Google · 107 отзывов</span>
+          <span class="chip"><span class="star">★</span> 5.0 в Яндексе</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" data-tg href="https://t.me/BOT_USERNAME">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.3 1.8 11.8c-1-.3-1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.1z"/></svg>
+            Записаться в Telegram
+          </a>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href="viber://chat?number=%2B375291530103">Viber</a>
+            <a class="btn btn-ghost" href="https://wa.me/375291530103" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../img/nails-nude.jpg" alt="Аккуратный маникюр в нюдовом оттенке" width="1008" height="752">
+        <div class="ticket">
+          <div class="ic">🎬</div>
+          <div><b>Фильм выбираете при записи</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">Как у нас</p>
+      <h2>Час для себя</h2>
+      <div class="how-grid">
+        <div class="card"><div class="ic">🎬</div><h3>Кино во время процедуры</h3><p>Фильм или сериал на ваш выбор.</p></div>
+        <div class="card"><div class="ic">☕</div><h3>Кофе от мастера</h3><p>Мастер предложит кофе.</p></div>
+        <div class="how-photo"><img src="../img/coffee.jpg" alt="Чашка кофе на деревянном столе" loading="lazy" width="1200" height="1100"></div>
+        <div class="card"><div class="ic">✂️</div><h3>Стерильные инструменты</h3><p>Запечатаны в крафт-пакеты.</p></div>
+        <div class="card"><div class="ic">🕯️</div><h3>Уютно и спокойно</h3><p>За это хвалят в отзывах.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bot" class="bot">
+    <div class="wrap bot-grid">
+      <div>
+        <p class="eyebrow">Онлайн-запись</p>
+        <h2>Запись за минуту</h2>
+        <p class="lead">Свободное время, мастер и фильм - в Telegram.</p>
+        <ul class="ticks">
+          <li>Напоминание накануне визита</li>
+          <li>Каждый 6-й визит со скидкой</li>
+        </ul>
+        <a class="btn btn-primary" data-tg href="https://t.me/BOT_USERNAME">Открыть бота</a>
+      </div>
+      <div>
+        <div class="phone" aria-label="Пример диалога с ботом записи">
+          <div class="screen">
+            <div class="tg-head"><div class="tg-ava">B</div><div><b>Bradford · запись</b><small>бот</small></div></div>
+            <div class="chat" id="chat">
+              <div class="msg step"><b>Маникюр + покрытие гель-лак</b><br>👩 Любой мастер · завтра, 15:00</div>
+              <div class="msg step"><b>Что посмотрим? 🎬</b></div>
+              <div class="kb step">
+                <span>Комедия 😂</span><span class="pick">Мелодрама 💕</span>
+                <span>Сериал 📺</span><span>Свой вариант ✍️</span>
+                <span class="full">Без фильма</span>
+              </div>
+              <div class="msg me step">Мелодрама 💕</div>
+              <div class="msg step"><b>Пожелания</b><br>☕ Кофе · 🔈 Тихий звук</div>
+              <div class="msg step"><b>🎉 Вы записаны!</b><br>🗓 завтра, 15:00 · 🎬 Мелодрама 💕</div>
+              <div class="typing step"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="price-head">
+        <div>
+          <p class="eyebrow">Услуги</p>
+          <h2>Цены</h2>
+        </div>
+        <span class="badge">примерные, демо</span>
+      </div>
+      <div class="prices" id="priceList"></div>
+      
+      <div class="loyal">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+        <div><b>6-й визит со скидкой 20%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Отзывы</p>
+      <h2>Рейтинг гостей</h2>
+      
+      <div class="rate-grid">
+        <div class="card rate"><div class="num">4.8</div><div><b>Google Карты</b><small>107 отзывов</small><br><a href="https://www.google.com/maps/search/?api=1&query=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener">Читать отзывы →</a></div></div>
+        <div class="card rate"><div class="num">5.0</div><div><b>Яндекс Карты</b><br><a href="https://yandex.by/maps/?text=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener">Читать отзывы →</a></div></div>
+        <div class="card rate"><div class="num">💬</div><div><b>Владелец отвечает сам</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <p class="eyebrow">Контакты</p>
+      <h2>Как нас найти</h2>
+      <div class="map-grid">
+        <div class="map">
+          <iframe title="Карта: Минск, ул. Гурского 45" loading="lazy" allowfullscreen
+            src="https://yandex.by/map-widget/v1/?ll=27.49666%2C53.87851&amp;z=16&amp;pt=27.49666%2C53.87851%2Cpm2rdm"></iframe>
+        </div>
+        <div class="info">
+          <div class="line"><div class="ic">📍</div><div><small>Адрес</small>Минск, ул. Гурского 45</div></div>
+          <div class="line"><div class="ic">🕙</div><div><small>Часы работы</small>Ежедневно 10:00-22:00</div></div>
+          <div class="line"><div class="ic">📞</div><div><small>Телефон</small><a href="tel:+375291530103">+375 29 153-01-03</a></div></div>
+          <div class="line"><div class="ic">📷</div><div><small>Instagram</small><a href="https://instagram.com/nails.minsk.bradford" target="_blank" rel="noopener">@nails.minsk.bradford</a></div></div>
+          <a class="btn btn-primary" data-tg href="https://t.me/BOT_USERNAME">Записаться в Telegram</a>
+          <div class="btn-grid">
+            <a class="btn btn-ghost" href="viber://chat?number=%2B375291530103">Viber</a>
+            <a class="btn btn-ghost" href="https://wa.me/375291530103" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost" href="https://yandex.by/maps/?text=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener">Яндекс Карты</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Bradford+%D0%93%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+45+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener">Google Карты</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Демо-концепт, цены и имена примерные.</p>
+    <p>Дмитрий Гузерчук · <a href="https://guzerchuk.site">guzerchuk.site</a> · <a href="../img/CREDITS.txt">фото: Wikimedia Commons</a> · карта © Яндекс</p>
+  </div>
+</footer>
+
+<div class="demo-bar">
+  <div class="in">
+    <p><b>Демо-версия</b><br>демо-концепт, не официальный сайт</p>
+    <a class="btn" data-tg href="https://t.me/BOT_USERNAME">Записаться</a>
+  </div>
+</div>
+
+<script>
+// Услуги и примерные цены - те же значения, что в bot/config.json
+const SERVICES = [
+  {name:"Маникюр без покрытия", duration:60, price:35},
+  {name:"Маникюр + покрытие гель-лак", duration:120, price:60},
+  {name:"Снятие + новое покрытие", duration:90, price:45},
+  {name:"Педикюр без покрытия", duration:90, price:55},
+  {name:"Педикюр + покрытие", duration:120, price:75},
+  {name:"Маникюр + педикюр с покрытием", duration:210, price:125}
+];
+const dur = m => { const h = Math.floor(m/60), r = m%60; return h && r ? `${h} ч ${r} мин` : h ? `${h} ч` : `${r} мин`; };
+document.getElementById("priceList").innerHTML = SERVICES.map(s =>
+  `<div class="row"><b>${s.name}</b><small>${dur(s.duration)}</small><span class="p">${s.price} BYN</span></div>`).join("");
+
+// Пока бот не создан (заглушка BOT_USERNAME), кнопки ведут в веб-демо бота рядом.
+const isPlaceholder = BOT_USERNAME === "BOT_USERNAME";
+const tgUrl = isPlaceholder ? "../bot/" : "https://t.me/" + BOT_USERNAME;
+document.querySelectorAll("[data-tg]").forEach(a => { a.href = tgUrl; a.target = isPlaceholder ? "_top" : "_blank"; a.rel = "noopener"; });
+
+// анимация диалога в телефоне
+(function(){
+  const steps = [...document.querySelectorAll("#chat .step")];
+  const pick = document.querySelector("#chat .pick");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  pick.classList.add("on");
+  if (reduce) return;
+  const chat = document.getElementById("chat");
+  let i = 0;
+  function run(){
+    if (i === 0) { chat.classList.add("anim"); steps.forEach(s => s.classList.remove("show")); pick.classList.remove("on"); }
+    if (i < steps.length) {
+      if (i === 3) pick.classList.add("on");
+      steps[i].classList.add("show"); i++;
+      setTimeout(run, i === 3 ? 1400 : 900);
+    } else { i = 0; setTimeout(run, 3500); }
+  }
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); run(); } });
+  io.observe(document.getElementById("chat"));
+})();
+</script>
+</body>
+</html>
